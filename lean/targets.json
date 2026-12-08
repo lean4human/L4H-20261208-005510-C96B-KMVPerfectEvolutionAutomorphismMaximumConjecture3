@@ -24,6 +24,30 @@
           "value": "猜想精确确定了给定维数下全自同构群的最大阶。它刻画对角核与置换像如何共同约束群阶，并给出阶乘公式开始适用前的六个数值。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive domain begins with n=1. The first six values include 72 for n=4 and 1296 for n=6 from repeated 2-cycles. The factorial range begins at n=7, and length-one partition parts contribute their multiplicity factorial.",
+        "correspondence": {
+          "conclusion": "Every such group is finite with order at most the partition maximum, and an actual algebra in each dimension has group order equal to that maximum. The six small values and the factorial for all n at least seven agree with the source.",
+          "correspondence": "The finite supremum over Nat.Partition n is the displayed maximum. Finite and Nat.card capture true full-group order, and the upper-bound and witness conjunctions express the extremum equality.",
+          "definitions": "A finite-dimensional complex vector space has a bilinear multiplication with zero mixed products on a natural basis and all pair products spanning the space. The full automorphism group is the subtype of preserving complex linear equivalences. Positive integer partitions encode all part multiplicities.",
+          "hypotheses": "The dimension is an arbitrary positive integer. The universal bound assumes the given complex module has finite rank n and a finite natural basis satisfying the spanning condition.",
+          "reviewer": "site-review-oyjxQBumBg5TxQFxV0ZC_vOemnVXPwjY2QcryTCjB7E",
+          "scope": "This is Conjecture 3 for perfect evolution algebras over the complex numbers in every positive dimension. The source reports cyclic attainment and upper-bound enumeration up to dimension four.",
+          "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1, §2.3 Conjecture 3, pp. 27–28, with the algebra and automorphism definitions from §1.1, p. 3."
+        },
+        "dependencies": "The target uses the pinned Mathlib complex numbers, linear algebra and partition arithmetic. Literature credit includes Elduque–Labra Theorem 3.2 and Sriwongsa–Zou Theorems 2.2 and 4.1. The proof adapter independently compiles at the pinned TrureTuring revision.",
+        "domains": "The base field is ℂ, dimension is an integer n at least one, and the upper-bound quantifier ranges over arbitrary finite-dimensional complex carriers and finite index types. The witness uses the standard coordinate space.",
+        "evidence": {
+          "audit_sha256": "05eae765a52501678ab38e16bcdbacf19ae1cc671b25a39cf761e9e598feea8e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3fef6b259b3fe2fd7fc1074752b4b6070211b08f14f184034068b264373cf26"
+        },
+        "nonvacuity": "The all-ones partition always exists and the coordinate algebra has a natural basis and is perfect. The explicit existence clause demands exact group order, and both order clauses require finite groups.",
+        "preparer": "site-publication-70259bbccfb3660649e617e967e16e62dc18a2a9",
+        "reviewer": "site-review-oyjxQBumBg5TxQFxV0ZC_vOemnVXPwjY2QcryTCjB7E",
+        "source_sha256": "5676d309171df150f0316b342b3447ade05c7b8e3187fa9c7e858ca2ca1a2071",
+        "target_digest": "3e1eb3b345e1b50b59e8492e24bcaf0aa15ea39a054db51e0881268077b5eb96"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "70259bbccfb3660649e617e967e16e62dc18a2a9",
         "sha256": "5676d309171df150f0316b342b3447ade05c7b8e3187fa9c7e858ca2ca1a2071"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3e1eb3b345e1b50b59e8492e24bcaf0aa15ea39a054db51e0881268077b5eb96"
     }
   }
