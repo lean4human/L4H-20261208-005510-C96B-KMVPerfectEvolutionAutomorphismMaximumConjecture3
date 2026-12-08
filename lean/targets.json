@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-005510-C96B-KMVPerfectEvolutionAutomorphismMaximumConjecture3",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, consider the perfect $n$-dimensional evolution algebras over $\\mathbb C$. An evolution algebra has a complex bilinear multiplication and a natural basis $(e_i)$ satisfying $e_i e_j=0$ for $i\\ne j$. This condition implies commutativity. The multiplication may be nonassociative and may lack a unit. The algebra is perfect if $A^2=\\operatorname{span}_{\\mathbb C}\\{xy:x,y\\in A\\}=A$. Its full automorphism group consists of the invertible complex linear maps $f$ with $f(xy)=f(x)f(y)$ for all $x,y$.\n\nFor a partition of $n$, let $m_\\ell$ be the multiplicity of the part $\\ell\\ge1$. Define\n$$\nF(n)=\\max_{\\substack{m_\\ell\\in\\mathbb Z_{\\ge0}\\\\\\sum_{\\ell\\ge1}\\ell m_\\ell=n}}\n\\prod_{\\ell\\ge1}\\left(\\ell(2^\\ell-1)\\right)^{m_\\ell}m_\\ell!.\n$$\nEvery absent part contributes $1$, and the factor for $\\ell=1$ is $m_1!$.\n\nShow that the full automorphism group of every such algebra is finite and has order at most $F(n)$, and that some such algebra in each dimension has full automorphism group of order exactly $F(n)$. The conjecture also gives\n$$\n(F(1),F(2),F(3),F(4),F(5),F(6))=(1,6,21,72,155,1296),\n\\qquad F(n)=n!\\quad(n\\ge7).\n$$",
+          "title": "Kaygorodov–Martín González–Viruel Conjecture 3 on the maximum automorphism group order of perfect evolution algebras",
+          "value": "The conjecture determines exactly how large the full automorphism group can be in a given dimension. It captures how the diagonal kernel and permutation image jointly constrain the order, and explains the six values before the factorial formula takes over."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，考虑复数域上所有 $n$ 维完全演化代数。演化代数有一个复双线性乘法和一组自然基 $(e_i)$，使 $i\\ne j$ 时 $e_i e_j=0$。此条件蕴含乘法交换。乘法可以不满足结合律，也可以没有单位元。若 $A^2=\\operatorname{span}_{\\mathbb C}\\{xy:x,y\\in A\\}=A$，则称该代数完全。其全自同构群由所有满足 $f(xy)=f(x)f(y)$ 的可逆复线性映射 $f$ 组成，这个等式对任意 $x,y$ 成立。\n\n对 $n$ 的一个整数分拆，记正整数部分 $\\ell$ 的重数为 $m_\\ell$。定义\n$$\nF(n)=\\max_{\\substack{m_\\ell\\in\\mathbb Z_{\\ge0}\\\\\\sum_{\\ell\\ge1}\\ell m_\\ell=n}}\n\\prod_{\\ell\\ge1}\\left(\\ell(2^\\ell-1)\\right)^{m_\\ell}m_\\ell!.\n$$\n未出现的部分贡献因子 $1$，其中 $\\ell=1$ 的因子是 $m_1!$。\n\n证明每个这样的代数的全自同构群有限，且其阶至多为 $F(n)$，并证明每个维数都存在一个这样的代数，其全自同构群的阶恰好等于 $F(n)$。猜想还给出该最大值的求值\n$$\n(F(1),F(2),F(3),F(4),F(5),F(6))=(1,6,21,72,155,1296),\n\\qquad F(n)=n!\\quad(n\\ge7).\n$$",
+          "title": "Kaygorodov、Martín González 与 Viruel 的完全演化代数最大自同构群阶猜想（猜想 3）",
+          "value": "猜想精确确定了给定维数下全自同构群的最大阶。它刻画对角核与置换像如何共同约束群阶，并给出阶乘公式开始适用前的六个数值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.3, Conjecture 3 (Largest automorphism groups of perfect algebras), pp. 27–28. Definitions in §1.1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Kaygorodov, Martín González and Viruel give the cyclic direct-sum attainment construction and report computer verification of the upper bound for n ≤ 4 in Conjecture 3. Elduque and Labra give the diagonal-kernel exact sequence. Sriwongsa and Zou give the maximal diagonal subgroup order and determine the full group for a single cycle. TrureTuring PRs #19907, #19989 and #20018 supply the sharp partition arithmetic, joint upper bound and attained maximum for every positive dimension.",
+        "revision": "70259bbccfb3660649e617e967e16e62dc18a2a9",
+        "sha256": "5676d309171df150f0316b342b3447ade05c7b8e3187fa9c7e858ca2ca1a2071"
+      },
+      "state": "preparing",
+      "target_digest": "3e1eb3b345e1b50b59e8492e24bcaf0aa15ea39a054db51e0881268077b5eb96"
+    }
+  }
 }
