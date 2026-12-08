@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included. The reported list starts at one, and the positive quantifier excludes dimension zero.",
+      "clause": "positive-complex-dimension",
+      "conclusion": "The maximum is specified separately in each positive dimension and the bound covers any carrier presenting an algebra of that dimension.",
+      "definitions": "Lean uses complex modules of finrank n, so the scalar field and dimension match the paper.",
+      "dependencies": "Mathlib supplies the standard complex field, finite-dimensional modules, and finrank.",
+      "hypotheses": "A has an additive commutative group and complex scalar multiplication, finite dimension, and the indicated finrank.",
+      "nonvacuity": "For every positive n, coordinatewise multiplication on complex n-tuples gives a perfect algebra in the stated class.",
+      "quantifiers": "The outer universal quantifier ranges over every integer n at least one, and the universal bound ranges over arbitrary finite-dimensional carriers and finite basis index types.",
+      "scope_and_credit": "This is the complex finite-dimensional domain of Conjecture 3 on page 27, with the definitions of §1.1 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single basis vector there are no distinct indices, as in the one-dimensional source definition.",
+      "clause": "natural-basis",
+      "conclusion": "The zero mixed-product condition is precisely the condition that makes the chosen basis natural.",
+      "definitions": "The curried linear map μ expresses a complex bilinear product, and Module.Basis gives a basis for the entire carrier.",
+      "dependencies": "The encoding uses standard Mathlib linear maps and bases, with the mixed-product law in IsPerfectAt.",
+      "hypotheses": "The chosen basis is required to satisfy the zero mixed-product law. Bilinearity then implies commutativity on arbitrary elements.",
+      "nonvacuity": "The standard basis of a coordinate algebra satisfies the law in every positive dimension.",
+      "quantifiers": "For every pair of unequal indices from the entire natural basis, its ordered product vanishes.",
+      "scope_and_credit": "Section 1.1 on page 3 defines a natural basis. The source permits nonassociative multiplication without requiring a unit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one, the condition requires a nonzero basis square, which generates the one-dimensional space.",
+      "clause": "perfection",
+      "conclusion": "The equality precisely imposes perfection and is also proved for the attaining example.",
+      "definitions": "The span of all pair products is A squared. With a natural basis this equals the span of the basis squares.",
+      "dependencies": "The predicate uses Mathlib submodule span, the top submodule, and the given multiplication.",
+      "hypotheses": "IsPerfectAt combines the natural-basis condition with equality between the pair-product span and the top submodule.",
+      "nonvacuity": "Taking each standard basis vector to be its own square produces all basis vectors as products.",
+      "quantifiers": "The product set takes all pairs of vectors in A, and the span must equal the entire carrier.",
+      "scope_and_credit": "The definition and the equivalence to structure-matrix invertibility in finite dimension are on source page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a perfect one-dimensional algebra, a scalar automorphism must be nonzero and satisfy t squared equals t, hence it is the identity.",
+      "clause": "full-automorphism-group",
+      "conclusion": "The cardinality used in the bound and attainment is the full complex algebra automorphism group order.",
+      "definitions": "A linear equivalence is an invertible complex linear map. The multiplication-preserving subtype is the underlying set of the full group.",
+      "dependencies": "The subtype of Mathlib LinearEquiv suffices to measure order with Finite and Nat.card.",
+      "hypotheses": "The multiplication belongs to the given evolution algebra, and the equivalence preserves that multiplication.",
+      "nonvacuity": "The identity linear equivalence always preserves multiplication. Both conclusions explicitly supply a finite group.",
+      "quantifiers": "The subtype includes every complex linear equivalence satisfying preservation for every pair of vectors.",
+      "scope_and_credit": "The scope is Aut(A) over the base field as defined on page 3. The diagonal group and permutation image enter the proof via the earlier exact sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every absent length contributes one. The factor for length one is exactly m_1 factorial, and the all-ones partition has weight n factorial.",
+      "clause": "partition-maximum",
+      "conclusion": "Each length contributes the power of its single-cycle order times its multiplicity factorial. The finite supremum is exactly the maximum F(n).",
+      "definitions": "Nat.Partition n provides positive parts and the correct sum. Count gives the multiplicity and toFinset lists each distinct length once.",
+      "dependencies": "Mathlib supplies Nat.Partition, finite products, multiplicity, factorial and Finset.sup. The numeric weights use only these definitions.",
+      "hypotheses": "Partition parts are positive, so natural subtraction in 2^l minus 1 gives the arithmetic in the source formula.",
+      "nonvacuity": "The all-ones partition exists for each positive n, so the finite supremum is over a nonempty set.",
+      "quantifiers": "The finite maximum ranges over all multisets of positive parts summing to n, equivalently all multiplicities with the prescribed weighted sum.",
+      "scope_and_credit": "The formula is the displayed maximum in Conjecture 3 on page 27. The source gives cyclic examples and TrureTuring #19907 supplies sharp partition arithmetic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes dimension one, the enumerated low dimensions, and every n at least seven.",
+      "clause": "finite-universal-upper-bound",
+      "conclusion": "The universal conjunct proves group finiteness and its order at most the value of the source formula.",
+      "definitions": "The compared order is the number of all complex-linear product-preserving equivalences, and the right side is the partition maximum.",
+      "dependencies": "The earlier Elduque–Labra exact sequence and Remark 19 control the structure. The joint upper bound is supplied by TrureTuring EvolutionSharpBound.finite_and_bound.",
+      "hypotheses": "The finrank must be n and the natural-basis and pair-product span conditions must hold. There is no simplicity assumption.",
+      "nonvacuity": "Every positive dimension admits qualifying coordinate algebras. Explicit finiteness prevents the infinite-type convention for Nat.card from weakening the bound.",
+      "quantifiers": "For each positive n the upper bound holds for every qualifying algebra on every quantified carrier with any finite natural basis.",
+      "scope_and_credit": "Conjecture 3 reports upper-bound enumeration for n at most four on page 28. The all-dimensional upper bound comes from the later TrureTuring proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Use cycle partitions (1), (2), (3), (2,2), (5), and (2,2,2) for n one through six, and n one-cycles for n at least seven.",
+      "clause": "attainment-in-each-dimension",
+      "conclusion": "Equality of the actual witness group order with F(n) gives the lower bound and establishes attainment when combined with the universal inequality.",
+      "definitions": "Fin n → ℂ is the coordinate model of complex dimension n. Its witnessed product meets the same perfection and full automorphism definitions as the upper bound.",
+      "dependencies": "EvolutionPermutationFamily.permutation_aut_card counts the actual diagonal kernel and lifted centralizer image, and EvolutionAutomorphismMaximum.result chooses a maximizing permutation.",
+      "hypotheses": "The witness must have finrank n, satisfy the natural-basis law and span condition, and have a finite full group.",
+      "nonvacuity": "The witness is the product with e_i squared equal to e_(σ(i)); its squares are a permuted basis, and commuting permutations lift to actual automorphisms.",
+      "quantifiers": "For every positive n there exists an actual product and a natural basis on the standard n-dimensional complex space.",
+      "scope_and_credit": "Kaygorodov, Martín González and Viruel give the cyclic direct sums on page 28. Sriwongsa and Zou compute the single-cycle group in Theorem 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are n equal to one and six. Two repeated 2-cycles contribute 6 squared times 2 factorial, and three contribute 6 cubed times 3 factorial.",
+      "clause": "six-small-values",
+      "conclusion": "The Lean conjunction gives all six values in source order: 1, 6, 21, 72, 155 and 1296.",
+      "definitions": "All six compare the partition maximum F at the indicated dimension with a natural number.",
+      "dependencies": "The arithmetic is proved by TrureTuring maximum_weight_small, over the same partition weight by definitional equality.",
+      "hypotheses": "These are positive dimensions in the explicit exceptional range of the conjecture.",
+      "nonvacuity": "Each value has an explicit maximizing partition, and the attainment clause realizes it as a group order.",
+      "quantifiers": "There are six separate exact equalities at n equal to one, two, three, four, five and six.",
+      "scope_and_credit": "The six numbers appear immediately after the displayed formula in Conjecture 3 on page 27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension seven is included, and dimension six is covered by its distinct value 1296.",
+      "clause": "factorial-from-seven",
+      "conclusion": "Lean asserts exact equality to n factorial throughout the infinite tail.",
+      "definitions": "The left side is the same partition maximum, and Nat.factorial is n factorial.",
+      "dependencies": "TrureTuring maximum_weight_eq_factorial proves the uniform partition maximum, with the upper estimate for every partition and an all-ones witness.",
+      "hypotheses": "The threshold is precisely seven and no other hypothesis is imposed.",
+      "nonvacuity": "The all-ones partition has weight n factorial, realized by the coordinate algebra with componentwise multiplication.",
+      "quantifiers": "The factorial conclusion holds universally for all natural numbers n at least seven.",
+      "scope_and_credit": "The factorial range comes from the last phrase of Conjecture 3 on page 27. The general arithmetic proof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3fef6b259b3fe2fd7fc1074752b4b6070211b08f14f184034068b264373cf26",
+  "repository": "lean4human/L4H-20261208-005510-C96B-KMVPerfectEvolutionAutomorphismMaximumConjecture3",
+  "reviewer_operation": "site-review-oyjxQBumBg5TxQFxV0ZC_vOemnVXPwjY2QcryTCjB7E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the original PDF on pages 3, 17, 20 and 27–28 with the exact manuscript and target bytes. The audited clauses cover the base field and positive dimensions, the natural-basis and perfection hypotheses, the full automorphism group, the partition formula including the multiplicity factorial and the length-one case, the universal finite upper bound, equality by an attaining algebra in each dimension, each of the six initial numerical values and the factorial tail. Page 28 reports cyclic attainment and an enumerated upper bound through dimension four. Remark 19 and the formal-verification section supply structural background. The frozen statement is registered as the authors’ Conjecture 3 in v1, and the later TrureTuring proof has separate attribution.",
+  "source_digest": "5676d309171df150f0316b342b3447ade05c7b8e3187fa9c7e858ca2ca1a2071",
+  "target_id": "proposition"
+}

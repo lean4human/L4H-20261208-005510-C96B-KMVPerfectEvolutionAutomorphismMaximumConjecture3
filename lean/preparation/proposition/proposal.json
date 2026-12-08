@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, consider the perfect $n$-dimensional evolution algebras over $\\mathbb C$.",
+      "id": "positive-complex-dimension",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n    (∀ (A ι : Type) [AddCommGroup A] [Module ℂ A] [FiniteDimensional ℂ A] [Fintype ι],\n      Module.finrank ℂ A = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An evolution algebra has a complex bilinear multiplication and a natural basis $(e_i)$ satisfying $e_i e_j=0$ for $i\\ne j$.",
+      "id": "natural-basis",
+      "lean_fragment": "∀ i j, i ≠ j → μ (b i) (b j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The algebra is perfect if $A^2=\\operatorname{span}_{\\mathbb C}\\{xy:x,y\\in A\\}=A$.",
+      "id": "perfection",
+      "lean_fragment": "Submodule.span ℂ {z | ∃ x y, μ x y = z} = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its full automorphism group consists of the invertible complex linear maps $f$ with $f(xy)=f(x)f(y)$ for all $x,y$.",
+      "id": "full-automorphism-group",
+      "lean_fragment": "{f : A ≃ₗ[ℂ] A // ∀ x y, f (μ x y) = μ (f x) (f y)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a partition of $n$, let $m_\\ell$ be the multiplicity of the part $\\ell\\ge1$. Define\n$$\nF(n)=\\max_{\\substack{m_\\ell\\in\\mathbb Z_{\\ge0}\\\\\\sum_{\\ell\\ge1}\\ell m_\\ell=n}}\n\\prod_{\\ell\\ge1}\\left(\\ell(2^\\ell-1)\\right)^{m_\\ell}m_\\ell!.\n$$\nEvery absent part contributes $1$, and the factor for $\\ell=1$ is $m_1!$.",
+      "id": "partition-maximum",
+      "lean_fragment": "∏ l ∈ p.parts.toFinset, (l * (2 ^ l - 1)) ^ p.parts.count l * (p.parts.count l).factorial\n\n/-- The largest weight among the partitions of n. -/\nnoncomputable def KMVConjecture3.maximumWeight (n : ℕ) : ℕ :=\n  (Finset.univ : Finset (Nat.Partition n)).sup KMVConjecture3.partitionWeight",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the full automorphism group of every such algebra is finite and has order at most $F(n)$",
+      "id": "finite-universal-upper-bound",
+      "lean_fragment": "KMVConjecture3.IsPerfectAt μ b →\n        Finite (KMVConjecture3.Aut μ) ∧ Nat.card (KMVConjecture3.Aut μ) ≤\n          KMVConjecture3.maximumWeight n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some such algebra in each dimension has full automorphism group of order exactly $F(n)$.",
+      "id": "attainment-in-each-dimension",
+      "lean_fragment": "(∃ (μ : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ))\n       (b : Module.Basis (Fin n) ℂ (Fin n → ℂ)),\n      Module.finrank ℂ (Fin n → ℂ) = n ∧ KMVConjecture3.IsPerfectAt μ b ∧\n        Finite (KMVConjecture3.Aut μ) ∧ Nat.card (KMVConjecture3.Aut μ) =\n          KMVConjecture3.maximumWeight n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(F(1),F(2),F(3),F(4),F(5),F(6))=(1,6,21,72,155,1296),",
+      "id": "six-small-values",
+      "lean_fragment": "KMVConjecture3.maximumWeight 1 = 1 ∧ KMVConjecture3.maximumWeight 2 = 6 ∧\n    KMVConjecture3.maximumWeight 3 = 21 ∧ KMVConjecture3.maximumWeight 4 = 72 ∧\n    KMVConjecture3.maximumWeight 5 = 155 ∧ KMVConjecture3.maximumWeight 6 = 1296",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad F(n)=n!\\quad(n\\ge7).",
+      "id": "factorial-from-seven",
+      "lean_fragment": "∀ n : ℕ, 7 ≤ n → KMVConjecture3.maximumWeight n = n.factorial",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-70259bbccfb3660649e617e967e16e62dc18a2a9",
+  "reading": {
+    "en": {
+      "contribution": "The exact partition formula is accompanied by a universal finite upper bound, an algebra attaining the bound in every positive dimension, all six exceptional values and the factorial tail.",
+      "credit": "Kaygorodov, Martín González and Viruel posed Conjecture 3 and gave cyclic attaining examples. Elduque–Labra and Sriwongsa–Zou supplied structural and single-cycle results. TrureTuring provides the full Lean proof.",
+      "motivation": "Determine the maximum possible order of the full automorphism group of a perfect complex evolution algebra in each positive dimension.",
+      "statement": "For each positive integer $n$, consider the perfect $n$-dimensional evolution algebras over $\\mathbb C$. An evolution algebra has a complex bilinear multiplication and a natural basis $(e_i)$ satisfying $e_i e_j=0$ for $i\\ne j$. This condition implies commutativity. The multiplication may be nonassociative and may lack a unit. The algebra is perfect if $A^2=\\operatorname{span}_{\\mathbb C}\\{xy:x,y\\in A\\}=A$. Its full automorphism group consists of the invertible complex linear maps $f$ with $f(xy)=f(x)f(y)$ for all $x,y$.\n\nFor a partition of $n$, let $m_\\ell$ be the multiplicity of the part $\\ell\\ge1$. Define\n$$\nF(n)=\\max_{\\substack{m_\\ell\\in\\mathbb Z_{\\ge0}\\\\\\sum_{\\ell\\ge1}\\ell m_\\ell=n}}\n\\prod_{\\ell\\ge1}\\left(\\ell(2^\\ell-1)\\right)^{m_\\ell}m_\\ell!.\n$$\nEvery absent part contributes $1$, and the factor for $\\ell=1$ is $m_1!$.\n\nShow that the full automorphism group of every such algebra is finite and has order at most $F(n)$, and that some such algebra in each dimension has full automorphism group of order exactly $F(n)$. The conjecture also gives\n$$\n(F(1),F(2),F(3),F(4),F(5),F(6))=(1,6,21,72,155,1296),\n\\qquad F(n)=n!\\quad(n\\ge7).\n$$",
+      "title": "Kaygorodov–Martín González–Viruel Conjecture 3 on the maximum automorphism group order of perfect evolution algebras"
+    },
+    "zh": {
+      "contribution": "按整数分拆表示最大值，覆盖全群有限的普遍上界、每个正维数的可达性、六个小维数的数值和从七维起的阶乘公式。",
+      "credit": "Kaygorodov、Martín González 与 Viruel 提出猜想并给出循环代数直和的可达例。Elduque 与 Labra 给出对角核正合序列，Sriwongsa 与 Zou 计算单循环的全群。TrureTuring 提供完整 Lean 证明。",
+      "motivation": "逐维确定复域上完全演化代数的全自同构群能达到的最大阶。",
+      "statement": "对每个正整数 $n$，考虑复数域上所有 $n$ 维完全演化代数。演化代数有一个复双线性乘法和一组自然基 $(e_i)$，使 $i\\ne j$ 时 $e_i e_j=0$。此条件蕴含乘法交换。乘法可以不满足结合律，也可以没有单位元。若 $A^2=\\operatorname{span}_{\\mathbb C}\\{xy:x,y\\in A\\}=A$，则称该代数完全。其全自同构群由所有满足 $f(xy)=f(x)f(y)$ 的可逆复线性映射 $f$ 组成，这个等式对任意 $x,y$ 成立。\n\n对 $n$ 的一个整数分拆，记正整数部分 $\\ell$ 的重数为 $m_\\ell$。定义\n$$\nF(n)=\\max_{\\substack{m_\\ell\\in\\mathbb Z_{\\ge0}\\\\\\sum_{\\ell\\ge1}\\ell m_\\ell=n}}\n\\prod_{\\ell\\ge1}\\left(\\ell(2^\\ell-1)\\right)^{m_\\ell}m_\\ell!.\n$$\n未出现的部分贡献因子 $1$，其中 $\\ell=1$ 的因子是 $m_1!$。\n\n证明每个这样的代数的全自同构群有限，且其阶至多为 $F(n)$，并证明每个维数都存在一个这样的代数，其全自同构群的阶恰好等于 $F(n)$。猜想还给出该最大值的求值\n$$\n(F(1),F(2),F(3),F(4),F(5),F(6))=(1,6,21,72,155,1296),\n\\qquad F(n)=n!\\quad(n\\ge7).\n$$",
+      "title": "Kaygorodov、Martín González 与 Viruel 的完全演化代数最大自同构群阶猜想（猜想 3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-005510-C96B-KMVPerfectEvolutionAutomorphismMaximumConjecture3",
+  "review_scope": {
+    "boundary_cases": "The positive domain begins with n=1. The first six values include 72 for n=4 and 1296 for n=6 from repeated 2-cycles. The factorial range begins at n=7, and length-one partition parts contribute their multiplicity factorial.",
+    "correspondence": {
+      "conclusion": "Every such group is finite with order at most the partition maximum, and an actual algebra in each dimension has group order equal to that maximum. The six small values and the factorial for all n at least seven agree with the source.",
+      "correspondence": "The finite supremum over Nat.Partition n is the displayed maximum. Finite and Nat.card capture true full-group order, and the upper-bound and witness conjunctions express the extremum equality.",
+      "definitions": "A finite-dimensional complex vector space has a bilinear multiplication with zero mixed products on a natural basis and all pair products spanning the space. The full automorphism group is the subtype of preserving complex linear equivalences. Positive integer partitions encode all part multiplicities.",
+      "hypotheses": "The dimension is an arbitrary positive integer. The universal bound assumes the given complex module has finite rank n and a finite natural basis satisfying the spanning condition.",
+      "reviewer": "site-review-oyjxQBumBg5TxQFxV0ZC_vOemnVXPwjY2QcryTCjB7E",
+      "scope": "This is Conjecture 3 for perfect evolution algebras over the complex numbers in every positive dimension. The source reports cyclic attainment and upper-bound enumeration up to dimension four.",
+      "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1, §2.3 Conjecture 3, pp. 27–28, with the algebra and automorphism definitions from §1.1, p. 3."
+    },
+    "dependencies": "The target uses the pinned Mathlib complex numbers, linear algebra and partition arithmetic. Literature credit includes Elduque–Labra Theorem 3.2 and Sriwongsa–Zou Theorems 2.2 and 4.1. The proof adapter independently compiles at the pinned TrureTuring revision.",
+    "domains": "The base field is ℂ, dimension is an integer n at least one, and the upper-bound quantifier ranges over arbitrary finite-dimensional complex carriers and finite index types. The witness uses the standard coordinate space.",
+    "nonvacuity": "The all-ones partition always exists and the coordinate algebra has a natural basis and is perfect. The explicit existence clause demands exact group order, and both order clauses require finite groups.",
+    "preparer": "site-publication-70259bbccfb3660649e617e967e16e62dc18a2a9",
+    "reviewer": "site-review-oyjxQBumBg5TxQFxV0ZC_vOemnVXPwjY2QcryTCjB7E",
+    "source_sha256": "5676d309171df150f0316b342b3447ade05c7b8e3187fa9c7e858ca2ca1a2071",
+    "target_digest": "3e1eb3b345e1b50b59e8492e24bcaf0aa15ea39a054db51e0881268077b5eb96"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.3, Conjecture 3 (Largest automorphism groups of perfect algebras), pp. 27–28. Definitions in §1.1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Kaygorodov, Martín González and Viruel give the cyclic direct-sum attainment construction and report computer verification of the upper bound for n ≤ 4 in Conjecture 3. Elduque and Labra give the diagonal-kernel exact sequence. Sriwongsa and Zou give the maximal diagonal subgroup order and determine the full group for a single cycle. TrureTuring PRs #19907, #19989 and #20018 supply the sharp partition arithmetic, joint upper bound and attained maximum for every positive dimension.",
+    "revision": "70259bbccfb3660649e617e967e16e62dc18a2a9",
+    "sha256": "5676d309171df150f0316b342b3447ade05c7b8e3187fa9c7e858ca2ca1a2071"
+  },
+  "source_digest": "5676d309171df150f0316b342b3447ade05c7b8e3187fa9c7e858ca2ca1a2071",
+  "sources": {
+    "README.md": {
+      "sha256": "5676d309171df150f0316b342b3447ade05c7b8e3187fa9c7e858ca2ca1a2071"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Complex.Basic\nimport Mathlib.Combinatorics.Enumerative.Bell\nimport Mathlib.Data.Finset.Lattice.Fold\nimport Mathlib.Data.Nat.Factorial.BigOperators\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\n\nopen scoped BigOperators\n\n/-- Every multiplication-preserving complex linear equivalence. -/\ndef KMVConjecture3.Aut {A : Type} [AddCommGroup A] [Module ℂ A]\n    (μ : A →ₗ[ℂ] A →ₗ[ℂ] A) : Type :=\n  {f : A ≃ₗ[ℂ] A // ∀ x y, f (μ x y) = μ (f x) (f y)}\n\n/-- The natural-basis law and the condition that all pair products span the space. -/\ndef KMVConjecture3.IsPerfectAt {A ι : Type} [AddCommGroup A] [Module ℂ A]\n    (μ : A →ₗ[ℂ] A →ₗ[ℂ] A) (b : Module.Basis ι ℂ A) : Prop :=\n  (∀ i j, i ≠ j → μ (b i) (b j) = 0) ∧\n    Submodule.span ℂ {z | ∃ x y, μ x y = z} = ⊤\n\n/-- The weight of a positive integer partition, including the factorial for parts of size one. -/\ndef KMVConjecture3.partitionWeight {n : ℕ} (p : Nat.Partition n) : ℕ :=\n  ∏ l ∈ p.parts.toFinset, (l * (2 ^ l - 1)) ^ p.parts.count l * (p.parts.count l).factorial\n\n/-- The largest weight among the partitions of n. -/\nnoncomputable def KMVConjecture3.maximumWeight (n : ℕ) : ℕ :=\n  (Finset.univ : Finset (Nat.Partition n)).sup KMVConjecture3.partitionWeight\n\n/-- Kaygorodov–Martín González–Viruel, arXiv:2610.22248v1, §2.3, Conjecture 3. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n →\n    (∀ (A ι : Type) [AddCommGroup A] [Module ℂ A] [FiniteDimensional ℂ A] [Fintype ι],\n      Module.finrank ℂ A = n →\n      ∀ (μ : A →ₗ[ℂ] A →ₗ[ℂ] A) (b : Module.Basis ι ℂ A),\n        KMVConjecture3.IsPerfectAt μ b →\n        Finite (KMVConjecture3.Aut μ) ∧ Nat.card (KMVConjecture3.Aut μ) ≤\n          KMVConjecture3.maximumWeight n) ∧\n    (∃ (μ : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ))\n       (b : Module.Basis (Fin n) ℂ (Fin n → ℂ)),\n      Module.finrank ℂ (Fin n → ℂ) = n ∧ KMVConjecture3.IsPerfectAt μ b ∧\n        Finite (KMVConjecture3.Aut μ) ∧ Nat.card (KMVConjecture3.Aut μ) =\n          KMVConjecture3.maximumWeight n)) ∧\n  (KMVConjecture3.maximumWeight 1 = 1 ∧ KMVConjecture3.maximumWeight 2 = 6 ∧\n    KMVConjecture3.maximumWeight 3 = 21 ∧ KMVConjecture3.maximumWeight 4 = 72 ∧\n    KMVConjecture3.maximumWeight 5 = 155 ∧ KMVConjecture3.maximumWeight 6 = 1296) ∧\n  (∀ n : ℕ, 7 ≤ n → KMVConjecture3.maximumWeight n = n.factorial)\n",
+    "state": "preparing",
+    "target_digest": "3e1eb3b345e1b50b59e8492e24bcaf0aa15ea39a054db51e0881268077b5eb96"
+  },
+  "target_id": "proposition"
+}
